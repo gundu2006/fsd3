@@ -1,0 +1,25 @@
+{% extends 'basicTemplate.html' %}
+{% block title %} Student Details {% endblock %}
+{% block content %}
+<h1>Generic Student Detailed View</h1>
+<p><strong>USN:</strong> {{ student.usn }}</p>
+<p><strong>Name:</strong> {{ student.name }}</p>
+<p><strong>Semester:</strong> {{ student.sem }}</p>
+<h3>Registered Courses</h3>
+<table border="1">
+<tr>
+<th>Sub Code</th>
+<th>Sub Name</th>
+<th>Credits</th>
+</tr>
+{% for c in student.enrollment.all %}
+<tr>
+<td>{{ c.coursecode }}</td>
+<td>{{ c.coursename }}</td>
+<td>{{ c.credits }}</td>
+</tr>
+{% endfor %}
+</table>
+<br/>
+<a href="{% url 'student-list' %}">Back to Generic Student List View</a>
+{% endblock %}
